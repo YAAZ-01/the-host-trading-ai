@@ -1,1 +1,335 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0e">
+<meta name="description" content="THE HOST TRADING AI - منصة تحليل ومراقبة EUR/USD">
+<title>THE HOST TRADING AI</title>
+
+<style>
+:root{
+ --bg:#090b0e;
+ --panel:#12161b;
+ --panel2:#191e24;
+ --border:#292f36;
+ --gold:#d8b96e;
+ --gold2:#f0d99c;
+ --text:#f3f3f3;
+ --muted:#929ba5;
+ --green:#42c98a;
+ --red:#f16d75;
+ --blue:#73a9e8;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,"Noto Sans Arabic",sans-serif;
+ min-height:100vh;
+}
+button{font:inherit}
+.container{max-width:850px;margin:auto;padding:16px}
+header{
+ padding:25px 8px 20px;text-align:center;
+ border-bottom:1px solid var(--border);
+}
+.logo{
+ color:var(--gold);font-size:29px;
+ font-weight:900;letter-spacing:2px;
+}
+.logo-sub{
+ color:#aaa;font-size:11px;
+ letter-spacing:3px;margin-top:8px;
+}
+.header-line{
+ color:var(--muted);font-size:11px;margin-top:13px;
+}
+.top-status{
+ display:flex;align-items:center;justify-content:center;
+ gap:9px;margin:16px 0;padding:13px;
+ border:1px solid #594b2e;background:#17150f;
+ border-radius:12px;color:var(--gold);
+ font-size:12px;
+}
+.status-dot{
+ width:9px;height:9px;border-radius:50%;
+ background:#777;display:inline-block;
+}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:17px;margin:14px 0;
+}
+.card-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-bottom:17px;
+}
+.card-title{font-size:15px;font-weight:bold}
+.tag{
+ color:var(--gold);background:#292319;
+ border:1px solid #55472c;border-radius:20px;
+ padding:6px 10px;font-size:10px;
+}
+.pair-row{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;
+}
+.pair-name{font-size:25px;font-weight:bold}
+.pair-desc{font-size:11px;color:var(--muted);margin-top:7px}
+.price-state{
+ color:var(--gold);font-size:16px;font-weight:bold;
+ text-align:left;
+}
+.small{font-size:11px;color:var(--muted);margin-top:7px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+.metric{
+ background:var(--panel2);border:1px solid var(--border);
+ padding:14px;border-radius:11px;min-width:0;
+}
+.metric-label{font-size:11px;color:var(--muted)}
+.metric-value{font-size:15px;font-weight:bold;margin-top:10px}
+.metric-note{font-size:10px;color:var(--muted);margin-top:6px}
+.chart{
+ height:220px;background:#0d1115;border:1px solid var(--border);
+ border-radius:12px;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:20px;
+ color:var(--muted);font-size:12px;line-height:2;
+}
+.signal{
+ text-align:center;padding:25px 12px;
+ background:#0d1115;border:1px dashed #41464d;
+ border-radius:12px;
+}
+.signal-symbol{font-size:31px;color:#777}
+.signal-title{font-size:16px;font-weight:bold;margin-top:12px}
+.signal-text{font-size:12px;color:var(--muted);line-height:2;margin-top:9px}
+.rule{
+ display:flex;align-items:flex-start;gap:10px;
+ padding:12px 0;border-bottom:1px solid var(--border);
+ font-size:12px;line-height:1.8;
+}
+.rule:last-child{border:0}
+.rule-icon{color:var(--green);font-weight:bold}
+.rule-text{flex:1}
+.rule-sub{color:var(--muted);font-size:10px;margin-top:3px}
+.warning{
+ border:1px solid #55452b;background:#19150e;
+ color:#dfc58d;border-radius:12px;
+ padding:14px;font-size:11px;line-height:2;
+}
+.footer{
+ text-align:center;color:#727981;font-size:10px;
+ line-height:2.2;padding:25px 10px;
+}
+.section-label{
+ font-size:12px;color:var(--gold);
+ margin:22px 3px 10px;font-weight:bold;
+}
+@media(min-width:600px){
+ .container{padding:25px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">THE HOST</div>
+ <div style="color:var(--gold);font-size:13px;font-weight:bold;margin-top:7px">
+ TRADING AI
+ </div>
+ <div class="logo-sub">INTELLIGENT MARKET ANALYSIS</div>
+ <div class="header-line">نظام مراقبة وتحليل الأسواق المالية</div>
+</header>
+
+<div class="top-status">
+ <span class="status-dot"></span>
+ النظام في وضع التهيئة — لا توجد بيانات سوق متصلة
+</div>
+
+<div class="section-label">لوحة السوق الرئيسية</div>
+
+<section class="card">
+ <div class="pair-row">
+  <div>
+   <div class="pair-name">EUR / USD</div>
+   <div class="pair-desc">اليورو مقابل الدولار الأمريكي</div>
+  </div>
+  <div style="text-align:left">
+   <div class="tag">الزوج الوحيد النشط</div>
+   <div class="small">مصدر الأسعار: غير متصل</div>
+  </div>
+ </div>
+ <div style="border-top:1px solid var(--border);margin:17px 0"></div>
+ <div class="pair-row">
+  <div>
+   <div class="metric-label">آخر سعر مستلم</div>
+   <div class="price-state">لا توجد بيانات</div>
+  </div>
+  <div style="text-align:left">
+   <div class="metric-label">وقت آخر تحديث</div>
+   <div class="price-state" style="font-size:13px">—</div>
+  </div>
+ </div>
+</section>
+
+<div class="section-label">مؤشرات مراقبة السوق</div>
+
+<section class="card">
+ <div class="grid">
+  <div class="metric">
+   <div class="metric-label">اتجاه السوق</div>
+   <div class="metric-value">غير محدد</div>
+   <div class="metric-note">بانتظار بيانات كافية</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">قوة الزخم</div>
+   <div class="metric-value">غير متاح</div>
+   <div class="metric-note">لم يتم الحساب</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">التقلب</div>
+   <div class="metric-value">غير متاح</div>
+   <div class="metric-note">لم يتم القياس</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">جودة البيانات</div>
+   <div class="metric-value" style="color:var(--red)">غير متصلة</div>
+   <div class="metric-note">لا يسمح بإصدار إشارة</div>
+  </div>
+ </div>
+</section>
+
+<div class="section-label">الرسم السعري</div>
+
+<section class="card">
+ <div class="card-head">
+  <div class="card-title">EUR/USD PRICE CHART</div>
+  <span class="tag">بانتظار الاتصال</span>
+ </div>
+ <div class="chart">
+  <div>
+   <div style="font-size:30px;margin-bottom:12px">⌁</div>
+   لا يمكن عرض حركة سعر حقيقية الآن
+   <br>
+   سيتم إظهار الرسم بعد ربط مصدر بيانات موثوق
+   <br>
+   لن نستخدم أسعارًا وهمية بدلًا من الأسعار الفعلية
+  </div>
+ </div>
+</section>
+
+<div class="section-label">محرك الإشارات</div>
+
+<section class="card">
+ <div class="card-head">
+  <div class="card-title">TRADE SIGNAL ENGINE</div>
+  <span class="tag">فلترة صارمة</span>
+ </div>
+ <div class="signal">
+  <div class="signal-symbol">—</div>
+  <div class="signal-title">لا توجد إشارة تداول</div>
+  <div class="signal-text">
+   المحرك لم يحصل بعد على بيانات سوق حقيقية.
+   <br>
+   لا شراء ولا بيع حتى تكتمل شروط التحقق.
+  </div>
+ </div>
+ <div class="small" style="text-align:center;margin-top:13px">
+ عدم ظهور إشارة أفضل من إصدار توصية غير موثوقة
+ </div>
+</section>
+
+<div class="section-label">قواعد حماية رأس المال</div>
+
+<section class="card">
+ <div class="rule">
+  <span class="rule-icon">✓</span>
+  <div class="rule-text">
+   عدم مضاعفة قيمة الصفقة بعد الخسارة
+   <div class="rule-sub">منع أسلوب مارتينجال ومطاردة الخسائر</div>
+  </div>
+ </div>
+ <div class="rule">
+  <span class="rule-icon">✓</span>
+  <div class="rule-text">
+   منع الإشارات عند انقطاع البيانات
+   <div class="rule-sub">لا قرار عند غياب السعر أو عدم اكتمال التحديث</div>
+  </div>
+ </div>
+ <div class="rule">
+  <span class="rule-icon">✓</span>
+  <div class="rule-text">
+   منع الإشارات عند اضطراب السوق
+   <div class="rule-sub">يجب اختبار التقلب والأخبار قبل اعتماد الاستراتيجية</div>
+  </div>
+ </div>
+ <div class="rule">
+  <span class="rule-icon">✓</span>
+  <div class="rule-text">
+   لا تنفيذ آلي للصفقات
+   <div class="rule-sub">النظام للتحليل والمراقبة فقط</div>
+  </div>
+ </div>
+ <div class="rule">
+  <span class="rule-icon">✓</span>
+  <div class="rule-text">
+   لا اعتبار لأي استراتيجية ناجحة دون اختبار
+   <div class="rule-sub">اختبار تاريخي وخارج العينة وتشغيل تجريبي</div>
+  </div>
+ </div>
+</section>
+
+<div class="section-label">بوابة اعتماد الاستراتيجية</div>
+
+<section class="card">
+ <div class="grid">
+  <div class="metric">
+   <div class="metric-label">اختبار تاريخي</div>
+   <div class="metric-value">لم يبدأ</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">اختبار خارج العينة</div>
+   <div class="metric-value">لم يبدأ</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">نسبة النجاح</div>
+   <div class="metric-value">غير معروفة</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">التوقع الإحصائي</div>
+   <div class="metric-value">غير محسوب</div>
+  </div>
+ </div>
+ <div class="small" style="line-height:2;margin-top:15px">
+ لا يتم اعتماد المحرك قبل قياس العائد المتوقع بعد احتساب العائد الفعلي،
+ ومعدل الإشارات الخاطئة، والتتابع الأقصى للخسائر، وتأخر البيانات.
+ </div>
+</section>
+
+<div class="warning">
+ <strong>تنبيه مهم:</strong>
+ هذه نسخة تأسيسية للواجهة وليست نظام توصيات جاهزًا.
+ لا تحتوي على أسعار مباشرة أو توقعات أو نتائج تداول مصطنعة.
+ التداول يحمل مخاطر خسارة رأس المال، ولا توجد أرباح مضمونة.
+</div>
+
+<footer>
+ THE HOST TRADING AI
+ <br>
+ EUR/USD ANALYSIS PLATFORM
+ <br>
+ VERSION 1.0 — FOUNDATION BUILD
+ <br>
+ تحليل ومراقبة فقط — لا ينفذ صفقات
+</footer>
+
+</div>
+</body>
+</html>
+
