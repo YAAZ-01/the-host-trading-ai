@@ -331,5 +331,98 @@ header{
 
 </div>
 </body>
+<div id="host-eurusd-panel" style="
+background:#12161b;
+border:1px solid #d8b96e;
+border-radius:12px;
+padding:16px;
+margin:20px 10px;
+color:#f3f3f3;
+text-align:center;
+font-family:Arial,sans-serif;
+">
+  <div style="color:#d8b96e;font-weight:bold">
+    THE HOST | EUR/USD
+  </div>
+
+  <div id="host-price" style="
+  font-size:30px;font-weight:bold;margin:12px">
+    --
+  </div>
+
+  <div id="host-status">بانتظار الاتصال...</div>
+
+  <div id="host-details" style="
+  color:#929ba5;font-size:12px;margin-top:10px">
+    مصدر البيانات: BiQuote
+  </div>
+</div>
+
+<script>
+(function () {
+  const price = document.getElementById("host-price");
+  const status = document.getElementById("host-status");
+  const details = document.getElementById("host-details");
+
+  async function updatePrice() {
+    status.textContent = "جاري جلب البيانات...";
+
+    try {
+      const response = await fetch(
+        "https://biquote.io/api/EURUSD",
+        { cache: "no-store" }
+      );
+
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+
+      const data = await response.json();
+
+      if (
+        data.symbol !== "EURUSD" ||
+        !Number.isFinite(data.bid) ||
+        !Number.isFinite(data.ask) ||
+        !Number.isFinite(data.mid)
+      ) {
+        throw new Error("صيغة البيانات غير صحيحة");
+      }
+
+      price.textContent = data.mid.toFixed(5);
+
+      const age = Number(data.quoteAgeSeconds);
+      const isFresh =
+        data.stale === false &&
+        Number.isFinite(age) &&
+        age <= 30;
+
+      if (data.marketState === "closed") {
+        status.textContent = "السوق مغلق - آخر سعر";
+        status.style.color = "#f0ad4e";
+      } else if (!isFresh) {
+        status.textContent = "السعر غير حديث - لا تعتمد عليه";
+        status.style.color = "#f16d75";
+      } else {
+        status.textContent = "متصل - بيانات حديثة";
+        status.style.color = "#42c98a";
+      }
+
+      details.textContent =
+        "Bid: " + data.bid.toFixed(5) +
+        " | Ask: " + data.ask.toFixed(5) +
+        " | عمر السعر: " + age + " ثانية";
+
+    } catch (error) {
+      price.textContent = "--";
+      status.textContent = "تعذر جلب البيانات";
+      status.style.color = "#f16d75";
+      details.textContent = error.message;
+    }
+  }
+
+  updatePrice();
+  setInterval(updatePrice, 10000);
+})();
+</script>
 </html>
 
