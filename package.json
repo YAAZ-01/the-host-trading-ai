@@ -1,0 +1,14 @@
+
+{
+  "name": "the-host-trading-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "THE HOST EURUSD monitoring backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
