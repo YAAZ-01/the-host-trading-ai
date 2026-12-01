@@ -1,428 +1,128 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b0e">
-<meta name="description" content="THE HOST TRADING AI - منصة تحليل ومراقبة EUR/USD">
 <title>THE HOST TRADING AI</title>
-
 <style>
-:root{
- --bg:#090b0e;
- --panel:#12161b;
- --panel2:#191e24;
- --border:#292f36;
- --gold:#d8b96e;
- --gold2:#f0d99c;
- --text:#f3f3f3;
- --muted:#929ba5;
- --green:#42c98a;
- --red:#f16d75;
- --blue:#73a9e8;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,"Noto Sans Arabic",sans-serif;
- min-height:100vh;
-}
-button{font:inherit}
-.container{max-width:850px;margin:auto;padding:16px}
-header{
- padding:25px 8px 20px;text-align:center;
- border-bottom:1px solid var(--border);
-}
-.logo{
- color:var(--gold);font-size:29px;
- font-weight:900;letter-spacing:2px;
-}
-.logo-sub{
- color:#aaa;font-size:11px;
- letter-spacing:3px;margin-top:8px;
-}
-.header-line{
- color:var(--muted);font-size:11px;margin-top:13px;
-}
-.top-status{
- display:flex;align-items:center;justify-content:center;
- gap:9px;margin:16px 0;padding:13px;
- border:1px solid #594b2e;background:#17150f;
- border-radius:12px;color:var(--gold);
- font-size:12px;
-}
-.status-dot{
- width:9px;height:9px;border-radius:50%;
- background:#777;display:inline-block;
-}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:17px;margin:14px 0;
-}
-.card-head{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;margin-bottom:17px;
-}
-.card-title{font-size:15px;font-weight:bold}
-.tag{
- color:var(--gold);background:#292319;
- border:1px solid #55472c;border-radius:20px;
- padding:6px 10px;font-size:10px;
-}
-.pair-row{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;flex-wrap:wrap;
-}
-.pair-name{font-size:25px;font-weight:bold}
-.pair-desc{font-size:11px;color:var(--muted);margin-top:7px}
-.price-state{
- color:var(--gold);font-size:16px;font-weight:bold;
- text-align:left;
-}
-.small{font-size:11px;color:var(--muted);margin-top:7px}
-.grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;
-}
-.metric{
- background:var(--panel2);border:1px solid var(--border);
- padding:14px;border-radius:11px;min-width:0;
-}
-.metric-label{font-size:11px;color:var(--muted)}
-.metric-value{font-size:15px;font-weight:bold;margin-top:10px}
-.metric-note{font-size:10px;color:var(--muted);margin-top:6px}
-.chart{
- height:220px;background:#0d1115;border:1px solid var(--border);
- border-radius:12px;display:flex;align-items:center;
- justify-content:center;text-align:center;padding:20px;
- color:var(--muted);font-size:12px;line-height:2;
-}
-.signal{
- text-align:center;padding:25px 12px;
- background:#0d1115;border:1px dashed #41464d;
- border-radius:12px;
-}
-.signal-symbol{font-size:31px;color:#777}
-.signal-title{font-size:16px;font-weight:bold;margin-top:12px}
-.signal-text{font-size:12px;color:var(--muted);line-height:2;margin-top:9px}
-.rule{
- display:flex;align-items:flex-start;gap:10px;
- padding:12px 0;border-bottom:1px solid var(--border);
- font-size:12px;line-height:1.8;
-}
-.rule:last-child{border:0}
-.rule-icon{color:var(--green);font-weight:bold}
-.rule-text{flex:1}
-.rule-sub{color:var(--muted);font-size:10px;margin-top:3px}
-.warning{
- border:1px solid #55452b;background:#19150e;
- color:#dfc58d;border-radius:12px;
- padding:14px;font-size:11px;line-height:2;
-}
-.footer{
- text-align:center;color:#727981;font-size:10px;
- line-height:2.2;padding:25px 10px;
-}
-.section-label{
- font-size:12px;color:var(--gold);
- margin:22px 3px 10px;font-weight:bold;
-}
-@media(min-width:600px){
- .container{padding:25px}
- .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+:root{--bg:#090b0e;--panel:#12161b;--panel2:#191e24;--border:#292f36;--gold:#d8b96e;--text:#f3f3f3;--muted:#929ba5;--green:#42c98a;--red:#f16d75}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Arabic",sans-serif;min-height:100vh}
+.container{max-width:850px;margin:auto;padding:16px}header{text-align:center;padding:25px 8px 20px;border-bottom:1px solid var(--border)}
+.logo{color:var(--gold);font-size:29px;font-weight:900;letter-spacing:2px}.sub{color:#aaa;font-size:11px;letter-spacing:3px;margin-top:8px}
+.label{font-size:12px;color:var(--gold);margin:22px 3px 10px;font-weight:bold}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:17px;margin:14px 0}
+.status{padding:13px;border:1px solid #594b2e;background:#17150f;border-radius:12px;color:var(--gold);font-size:12px;margin:16px 0;text-align:center}
+.pair{font-size:25px;font-weight:bold}.muted{color:var(--muted);font-size:11px;margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:11px;min-width:0}
+.metric-label{font-size:11px;color:var(--muted)}.value{font-size:18px;font-weight:bold;margin-top:10px;direction:ltr;text-align:right}
+.note{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.7}
+.tag{display:inline-block;color:var(--gold);background:#292319;border:1px solid #55472c;border-radius:20px;padding:6px 10px;font-size:10px}
+.signal{text-align:center;padding:25px 12px;background:#0d1115;border:1px dashed #41464d;border-radius:12px}
+.warning{border:1px solid #55452b;background:#19150e;color:#dfc58d;border-radius:12px;padding:14px;font-size:11px;line-height:2}
+.rule{padding:11px 0;border-bottom:1px solid var(--border);font-size:12px;line-height:1.8}.rule:last-child{border:0}
+footer{text-align:center;color:#727981;font-size:10px;line-height:2.2;padding:25px 10px}
+@media(min-width:600px){.container{padding:25px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
-
 <body>
 <div class="container">
+<header><div class="logo">THE HOST</div><div style="color:var(--gold);font-size:13px;font-weight:bold;margin-top:7px">TRADING AI</div><div class="sub">INTELLIGENT MARKET ANALYSIS</div><div class="muted">نظام مراقبة وتحليل الأسواق المالية</div></header>
+<div class="status" id="connection"><span id="dot" style="color:#d8b96e">●</span> جاري الاتصال بمصدر البيانات الخارجي...</div>
 
-<header>
- <div class="logo">THE HOST</div>
- <div style="color:var(--gold);font-size:13px;font-weight:bold;margin-top:7px">
- TRADING AI
- </div>
- <div class="logo-sub">INTELLIGENT MARKET ANALYSIS</div>
- <div class="header-line">نظام مراقبة وتحليل الأسواق المالية</div>
-</header>
-
-<div class="top-status">
- <span class="status-dot"></span>
- النظام في وضع التهيئة — لا توجد بيانات سوق متصلة
+<div class="label">لوحة السوق الرئيسية</div>
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<div><div class="pair">EUR / USD</div><div class="muted">اليورو مقابل الدولار الأمريكي</div></div>
+<div><span class="tag">الزوج الوحيد النشط</span><div class="muted">المصدر: BiQuote خارجي</div></div>
 </div>
-
-<div class="section-label">لوحة السوق الرئيسية</div>
-
-<section class="card">
- <div class="pair-row">
-  <div>
-   <div class="pair-name">EUR / USD</div>
-   <div class="pair-desc">اليورو مقابل الدولار الأمريكي</div>
-  </div>
-  <div style="text-align:left">
-   <div class="tag">الزوج الوحيد النشط</div>
-   <div class="small">مصدر الأسعار: غير متصل</div>
-  </div>
- </div>
- <div style="border-top:1px solid var(--border);margin:17px 0"></div>
- <div class="pair-row">
-  <div>
-   <div class="metric-label">آخر سعر مستلم</div>
-   <div class="price-state">لا توجد بيانات</div>
-  </div>
-  <div style="text-align:left">
-   <div class="metric-label">وقت آخر تحديث</div>
-   <div class="price-state" style="font-size:13px">—</div>
-  </div>
- </div>
-</section>
-
-<div class="section-label">مؤشرات مراقبة السوق</div>
-
-<section class="card">
- <div class="grid">
-  <div class="metric">
-   <div class="metric-label">اتجاه السوق</div>
-   <div class="metric-value">غير محدد</div>
-   <div class="metric-note">بانتظار بيانات كافية</div>
-  </div>
-  <div class="metric">
-   <div class="metric-label">قوة الزخم</div>
-   <div class="metric-value">غير متاح</div>
-   <div class="metric-note">لم يتم الحساب</div>
-  </div>
-  <div class="metric">
-   <div class="metric-label">التقلب</div>
-   <div class="metric-value">غير متاح</div>
-   <div class="metric-note">لم يتم القياس</div>
-  </div>
-  <div class="metric">
-   <div class="metric-label">جودة البيانات</div>
-   <div class="metric-value" style="color:var(--red)">غير متصلة</div>
-   <div class="metric-note">لا يسمح بإصدار إشارة</div>
-  </div>
- </div>
-</section>
-
-<div class="section-label">الرسم السعري</div>
-
-<section class="card">
- <div class="card-head">
-  <div class="card-title">EUR/USD PRICE CHART</div>
-  <span class="tag">بانتظار الاتصال</span>
- </div>
- <div class="chart">
-  <div>
-   <div style="font-size:30px;margin-bottom:12px">⌁</div>
-   لا يمكن عرض حركة سعر حقيقية الآن
-   <br>
-   سيتم إظهار الرسم بعد ربط مصدر بيانات موثوق
-   <br>
-   لن نستخدم أسعارًا وهمية بدلًا من الأسعار الفعلية
-  </div>
- </div>
-</section>
-
-<div class="section-label">محرك الإشارات</div>
-
-<section class="card">
- <div class="card-head">
-  <div class="card-title">TRADE SIGNAL ENGINE</div>
-  <span class="tag">فلترة صارمة</span>
- </div>
- <div class="signal">
-  <div class="signal-symbol">—</div>
-  <div class="signal-title">لا توجد إشارة تداول</div>
-  <div class="signal-text">
-   المحرك لم يحصل بعد على بيانات سوق حقيقية.
-   <br>
-   لا شراء ولا بيع حتى تكتمل شروط التحقق.
-  </div>
- </div>
- <div class="small" style="text-align:center;margin-top:13px">
- عدم ظهور إشارة أفضل من إصدار توصية غير موثوقة
- </div>
-</section>
-
-<div class="section-label">قواعد حماية رأس المال</div>
-
-<section class="card">
- <div class="rule">
-  <span class="rule-icon">✓</span>
-  <div class="rule-text">
-   عدم مضاعفة قيمة الصفقة بعد الخسارة
-   <div class="rule-sub">منع أسلوب مارتينجال ومطاردة الخسائر</div>
-  </div>
- </div>
- <div class="rule">
-  <span class="rule-icon">✓</span>
-  <div class="rule-text">
-   منع الإشارات عند انقطاع البيانات
-   <div class="rule-sub">لا قرار عند غياب السعر أو عدم اكتمال التحديث</div>
-  </div>
- </div>
- <div class="rule">
-  <span class="rule-icon">✓</span>
-  <div class="rule-text">
-   منع الإشارات عند اضطراب السوق
-   <div class="rule-sub">يجب اختبار التقلب والأخبار قبل اعتماد الاستراتيجية</div>
-  </div>
- </div>
- <div class="rule">
-  <span class="rule-icon">✓</span>
-  <div class="rule-text">
-   لا تنفيذ آلي للصفقات
-   <div class="rule-sub">النظام للتحليل والمراقبة فقط</div>
-  </div>
- </div>
- <div class="rule">
-  <span class="rule-icon">✓</span>
-  <div class="rule-text">
-   لا اعتبار لأي استراتيجية ناجحة دون اختبار
-   <div class="rule-sub">اختبار تاريخي وخارج العينة وتشغيل تجريبي</div>
-  </div>
- </div>
-</section>
-
-<div class="section-label">بوابة اعتماد الاستراتيجية</div>
-
-<section class="card">
- <div class="grid">
-  <div class="metric">
-   <div class="metric-label">اختبار تاريخي</div>
-   <div class="metric-value">لم يبدأ</div>
-  </div>
-  <div class="metric">
-   <div class="metric-label">اختبار خارج العينة</div>
-   <div class="metric-value">لم يبدأ</div>
-  </div>
-  <div class="metric">
-   <div class="metric-label">نسبة النجاح</div>
-   <div class="metric-value">غير معروفة</div>
-  </div>
-  <div class="metric">
-   <div class="metric-label">التوقع الإحصائي</div>
-   <div class="metric-value">غير محسوب</div>
-  </div>
- </div>
- <div class="small" style="line-height:2;margin-top:15px">
- لا يتم اعتماد المحرك قبل قياس العائد المتوقع بعد احتساب العائد الفعلي،
- ومعدل الإشارات الخاطئة، والتتابع الأقصى للخسائر، وتأخر البيانات.
- </div>
-</section>
-
-<div class="warning">
- <strong>تنبيه مهم:</strong>
- هذه نسخة تأسيسية للواجهة وليست نظام توصيات جاهزًا.
- لا تحتوي على أسعار مباشرة أو توقعات أو نتائج تداول مصطنعة.
- التداول يحمل مخاطر خسارة رأس المال، ولا توجد أرباح مضمونة.
+<div style="border-top:1px solid var(--border);margin:17px 0"></div>
+<div class="grid">
+<div class="metric"><div class="metric-label">آخر سعر مستلم (Mid)</div><div class="value" id="mid">—</div><div class="note" id="quality">لم تصل بيانات بعد</div></div>
+<div class="metric"><div class="metric-label">Bid</div><div class="value" id="bid">—</div><div class="note">سعر العرض</div></div>
+<div class="metric"><div class="metric-label">Ask</div><div class="value" id="ask">—</div><div class="note">سعر الطلب</div></div>
+<div class="metric"><div class="metric-label">آخر تحديث</div><div class="value" id="updated" style="font-size:12px">—</div><div class="note" id="age">عمر السعر: غير معروف</div></div>
 </div>
+<div class="note" id="source-note">أسعار BiQuote لا تؤكد تطابق السعر مع منصة ExpertOption.</div>
+</section>
 
-<footer>
- THE HOST TRADING AI
- <br>
- EUR/USD ANALYSIS PLATFORM
- <br>
- VERSION 1.0 — FOUNDATION BUILD
- <br>
- تحليل ومراقبة فقط — لا ينفذ صفقات
-</footer>
+<div class="label">مؤشرات مراقبة السوق</div>
+<section class="card"><div class="grid">
+<div class="metric"><div class="metric-label">اتجاه السوق</div><div class="value">غير محدد</div><div class="note">يتطلب سجل أسعار</div></div>
+<div class="metric"><div class="metric-label">قوة الزخم</div><div class="value">غير متاح</div><div class="note">لم يتم الحساب</div></div>
+<div class="metric"><div class="metric-label">التقلب</div><div class="value">غير متاح</div><div class="note">لم يتم القياس</div></div>
+<div class="metric"><div class="metric-label">جودة البيانات</div><div class="value" id="data-quality" style="color:var(--red)">غير مؤكدة</div><div class="note">لا تصدر إشارة اعتمادًا على السعر وحده</div></div>
+</div></section>
 
+<div class="label">الرسم السعري</div>
+<section class="card"><div class="signal">لا نعرض رسمًا وهميًا.<br>سيظهر الرسم بعد بناء سجل أسعار متتابع والتحقق من جودته.</div></section>
+
+<div class="label">محرك الإشارات</div>
+<section class="card"><div class="signal"><div style="font-size:30px;color:#777">—</div><b>لا توجد إشارة تداول</b><div class="muted">النظام في مرحلة جمع البيانات والتحقق منها. لا شراء ولا بيع قبل بناء المؤشرات واختبارها.</div></div></section>
+
+<div class="label">قواعد حماية رأس المال</div>
+<section class="card">
+<div class="rule">✓ عدم مضاعفة قيمة الصفقة بعد الخسارة.</div>
+<div class="rule">✓ منع الإشارات عند انقطاع البيانات أو عدم التأكد من حداثتها.</div>
+<div class="rule">✓ عدم افتراض تطابق أسعار BiQuote مع ExpertOption.</div>
+<div class="rule">✓ النظام للتحليل والمراقبة فقط ولا ينفذ صفقات.</div>
+<div class="rule">✓ لا اعتماد لاستراتيجية دون اختبار تاريخي وخارج العينة.</div>
+</section>
+
+<div class="label">بوابة اعتماد الاستراتيجية</div>
+<section class="card"><div class="grid">
+<div class="metric"><div class="metric-label">اختبار تاريخي</div><div class="value">لم يبدأ</div></div>
+<div class="metric"><div class="metric-label">اختبار خارج العينة</div><div class="value">لم يبدأ</div></div>
+<div class="metric"><div class="metric-label">نسبة النجاح</div><div class="value">غير معروفة</div></div>
+<div class="metric"><div class="metric-label">التوقع الإحصائي</div><div class="value">غير محسوب</div></div>
+</div><div class="note">لا يتم اعتماد المحرك قبل قياس العائد المتوقع ومعدل الإشارات الخاطئة والتتابع الأقصى للخسائر وتأخر البيانات.</div></section>
+
+<div class="warning"><b>تنبيه مهم:</b> هذه نسخة تأسيسية للمراقبة وليست نظام توصيات جاهزًا. بيانات BiQuote مصدر خارجي ولا تثبت تطابق السعر مع ExpertOption. لا توجد أرباح مضمونة، والتداول يحمل مخاطر خسارة رأس المال.</div>
+<footer>THE HOST TRADING AI<br>EUR/USD ANALYSIS PLATFORM<br>VERSION 1.1 — DATA CONNECTION BUILD<br>تحليل ومراقبة فقط — لا ينفذ صفقات</footer>
 </div>
-</body>
-<div id="host-eurusd-panel" style="
-background:#12161b;
-border:1px solid #d8b96e;
-border-radius:12px;
-padding:16px;
-margin:20px 10px;
-color:#f3f3f3;
-text-align:center;
-font-family:Arial,sans-serif;
-">
-  <div style="color:#d8b96e;font-weight:bold">
-    THE HOST | EUR/USD
-  </div>
-
-  <div id="host-price" style="
-  font-size:30px;font-weight:bold;margin:12px">
-    --
-  </div>
-
-  <div id="host-status">بانتظار الاتصال...</div>
-
-  <div id="host-details" style="
-  color:#929ba5;font-size:12px;margin-top:10px">
-    مصدر البيانات: BiQuote
-  </div>
-</div>
-
 <script>
-(function () {
-  const price = document.getElementById("host-price");
-  const status = document.getElementById("host-status");
-  const details = document.getElementById("host-details");
-
-  async function updatePrice() {
-    status.textContent = "جاري جلب البيانات...";
-
-    try {
-      const response = await fetch(
-        "https://biquote.io/api/EURUSD",
-        { cache: "no-store" }
-      );
-
-      if (!response.ok) {
-        throw new Error("HTTP " + response.status);
-      }
-
-      const data = await response.json();
-
-      if (
-        data.symbol !== "EURUSD" ||
-        !Number.isFinite(data.bid) ||
-        !Number.isFinite(data.ask) ||
-        !Number.isFinite(data.mid)
-      ) {
-        throw new Error("صيغة البيانات غير صحيحة");
-      }
-
-      price.textContent = data.mid.toFixed(5);
-
-      const age = Number(data.quoteAgeSeconds);
-      const isFresh =
-        data.stale === false &&
-        Number.isFinite(age) &&
-        age <= 30;
-
-      if (data.marketState === "closed") {
-        status.textContent = "السوق مغلق - آخر سعر";
-        status.style.color = "#f0ad4e";
-      } else if (!isFresh) {
-        status.textContent = "السعر غير حديث - لا تعتمد عليه";
-        status.style.color = "#f16d75";
-      } else {
-        status.textContent = "متصل - بيانات حديثة";
-        status.style.color = "#42c98a";
-      }
-
-      details.textContent =
-        "Bid: " + data.bid.toFixed(5) +
-        " | Ask: " + data.ask.toFixed(5) +
-        " | عمر السعر: " + age + " ثانية";
-
-    } catch (error) {
-      price.textContent = "--";
-      status.textContent = "تعذر جلب البيانات";
-      status.style.color = "#f16d75";
-      details.textContent = error.message;
-    }
-  }
-
-  updatePrice();
-  setInterval(updatePrice, 10000);
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const put=(id,value)=>{if($(id))$(id).textContent=value};
+const status=(message,color)=>{put("connection",message);$("dot").style.color=color};
+async function refresh(){
+status("جاري تحديث بيانات BiQuote...","#d8b96e");
+try{
+const response=await fetch("https://biquote.io/api/EURUSD?allowStale=false",{cache:"no-store"});
+if(!response.ok)throw new Error("HTTP "+response.status);
+const d=await response.json();
+const bid=Number(d.bid),ask=Number(d.ask),mid=Number(d.mid);
+const symbol=String(d.symbol||"").toUpperCase().replace("/","");
+if(symbol!=="EURUSD"||![bid,ask,mid].every(Number.isFinite)||bid<=0||ask<bid||mid<=0)throw new Error("بيانات EUR/USD غير صالحة");
+put("mid",mid.toFixed(5));put("bid",bid.toFixed(5));put("ask",ask.toFixed(5));
+put("updated",new Date().toLocaleTimeString("ar-SA"));
+const age=Number(d.quoteAgeSeconds),known=Number.isFinite(age)&&age>=0;
+put("age",known?"عمر السعر عند المصدر: "+age+" ثانية":"عمر السعر: غير متاح");
+const fresh=d.stale===false&&known&&age<=30;
+const open=String(d.marketState||"").toLowerCase()!=="closed";
+if(fresh&&open){
+put("quality","وصل سعر حديث من المصدر الخارجي");put("data-quality","حديثة من المصدر");
+$("data-quality").style.color="var(--green)";status("تم استلام بيانات حديثة من BiQuote — مصدر خارجي","#42c98a");
+}else if(!open){
+put("quality","السوق مغلق أو غير متاح");put("data-quality","غير مؤكدة");
+$("data-quality").style.color="var(--red)";status("السوق مغلق حسب بيانات المصدر — لا تعتمد على السعر كسعر حي","#f16d75");
+}else{
+put("quality","السعر وصل لكن حداثته غير مؤكدة");put("data-quality","غير مؤكدة");
+$("data-quality").style.color="var(--red)";status("وصل السعر لكن لا يمكن تأكيد حداثته","#f16d75");
+}
+put("source-note","المصدر: BiQuote خارجي. لا يوجد ربط مباشر مع ExpertOption ولا ضمان لتطابق الأسعار.");
+}catch(e){
+status("تعذر تحديث BiQuote — السعر السابق ليس بالضرورة حيًا","#f16d75");
+put("quality","فشل آخر تحديث");put("data-quality","غير مؤكدة");
+$("data-quality").style.color="var(--red)";
+put("updated",new Date().toLocaleTimeString("ar-SA"));
+put("source-note","سبب التعذر: "+(e&&e.message?e.message:"خطأ اتصال")+". لا تستخدم السعر المعروض لاتخاذ قرار.");
+}
+}
+refresh();window.setInterval(refresh,10000);
 })();
 </script>
+</body>
 </html>
-
